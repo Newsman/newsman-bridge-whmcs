@@ -1,0 +1,28 @@
+{
+    "name": "newsman/whmcs-addon-newsman-sdk",
+    "description": "The packages of the NewsMAN SDK addon of WHMCS: run \"composer install\" in this folder",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=7.4",
+        "newsman/newsman-bridge-whmcs": "^1.0"
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/Newsman/newsman-sdk-php.git",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/Newsman/newsman-bridge-whmcs.git",
+            "no-api": true
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true
+    }
+}

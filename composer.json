@@ -1,0 +1,52 @@
+{
+    "name": "newsman/newsman-bridge-whmcs",
+    "description": "Use the NewsMAN PHP SDK in WHMCS: an addon module with the account settings and a connection test, the API client for hooks, a mail provider over the transactional API, and mappers for invoices and clients. Written from the public WHMCS developer documentation; not run in WHMCS",
+    "type": "library",
+    "keywords": ["newsman", "whmcs", "addon", "email", "newsletter", "sms"],
+    "license": "MIT",
+    "require": {
+        "php": ">=7.4",
+        "newsman/newsman-sdk-php": "^1.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "phpunit/phpunit": "^9.6",
+        "pimple/pimple": "^3.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Newsman\\Bridge\\Whmcs\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Newsman\\Bridge\\Whmcs\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs:fix": "php-cs-fixer fix",
+        "check": [
+            "@cs",
+            "@test"
+        ]
+    },
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/Newsman/newsman-sdk-php.git",
+            "no-api": true
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
