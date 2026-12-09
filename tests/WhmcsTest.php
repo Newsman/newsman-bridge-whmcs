@@ -224,7 +224,11 @@ final class WhmcsTest extends TestCase
         foreach (['billing@x.ro', 'My company', 'Invoice payment confirmation', 'ana@x.ro', 'Ana Pop', 'boss@x.ro', 'archive@x.ro', 'help@x.ro', '<p>Thank you</p>', 'invoice-15.pdf', base64_encode('%PDF-1.4')] as $part) {
             self::assertStringContainsString($part, $json);
         }
-        self::assertSame(['ana@x.ro', 'boss@x.ro'], array_column(MessageConverter::toEmail(self::message())->toRecipients(), 'email'));
+        // One recipient: the person in Cc is a real Cc, and the reply-to keeps its name.
+        $email = MessageConverter::toEmail(self::message());
+        self::assertSame(['ana@x.ro'], array_column($email->toRecipients(), 'email'));
+        self::assertSame([['email' => 'boss@x.ro', 'name' => '']], $email->toMessage()['cc']);
+        self::assertSame('Help', $email->toMessage()['replyto_name']);
     }
 
     public function testTheMailProviderReportsARefusalAndChecksItsSettings(): void

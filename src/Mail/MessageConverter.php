@@ -13,7 +13,8 @@ use Newsman\Sdk\Message\Email;
  * getSubject(), getRecipients('to' | 'cc' | 'bcc') (each [email, name]), getReplyTo()
  * (email, name), getBody(), getPlainText(), getAttachments() (filename + data or filepath).
  *
- * NewsMAN sends one message to each recipient, so the people in Cc receive it as recipients.
+ * NewsMAN sends one message to each recipient. With one recipient the people in Cc are a real Cc;
+ * with several they are recipients too, so that nobody gets the message twice.
  */
 final class MessageConverter
 {
@@ -29,19 +30,21 @@ final class MessageConverter
             throw new InvalidArgumentException('The message has no sender.');
         }
         $email = Email::create()->from($from, trim((string) $message->getFromName()))->subject((string) $message->getSubject());
-        $recipients = 0;
+        $people = ['to' => [], 'cc' => []];
         foreach (['to', 'cc'] as $kind) {
             foreach ((array) $message->getRecipients($kind) as $recipient) {
                 $recipient = array_values((array) $recipient);
                 if ('' !== trim((string) ($recipient[0] ?? ''))) {
-                    $email->to(trim((string) $recipient[0]), trim((string) ($recipient[1] ?? '')));
-                    ++$recipients;
+                    $people[$kind][] = [trim((string) $recipient[0]), trim((string) ($recipient[1] ?? ''))];
                 }
             }
         }
-        if (0 === $recipients) {
+        if ([] === $people['to'] && [] === $people['cc']) {
             throw new InvalidArgumentException('The message has no recipient.');
         }
+        // With one recipient the people in Cc are a real Cc; with several they are recipients
+        // too, so that nobody gets the message twice.
+        $email->toAndCc($people['to'], $people['cc']);
         $bcc = [];
         foreach ((array) $message->getRecipients('bcc') as $recipient) {
             $recipient = array_values((array) $recipient);
@@ -54,7 +57,7 @@ final class MessageConverter
         }
         $replyTo = $message->getReplyTo();
         if (is_array($replyTo) && '' !== trim((string) ($replyTo['email'] ?? ''))) {
-            $email->replyTo(trim((string) $replyTo['email']));
+            $email->replyTo(trim((string) $replyTo['email']), trim((string) ($replyTo['name'] ?? '')));
         }
         $html = (string) $message->getBody();
         if ('' !== $html) {

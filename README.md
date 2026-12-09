@@ -59,8 +59,10 @@ user ID, the API key and the list. Every mail WHMCS sends then goes through the 
 API of NewsMAN.
 
 - The sender must be an address the SMTP account of the list may send from.
-- Attachments (the invoice PDF) are sent. NewsMAN sends one message to each recipient, so the
-  people in Cc receive it as recipients; Bcc and Reply-To are kept.
+- Attachments (the invoice PDF) are sent. NewsMAN sends one message to each recipient. With
+  one recipient the people in Cc are a real Cc (shown in the Cc header, with a copy of their
+  own); with several recipients they are recipients too, so that nobody gets the message
+  twice. Bcc and Reply-To are kept.
 - "Test connection" checks the account and that the list is one of its lists; it sends no
   message.
 - The mail provider has its own settings: it does not need the addon to be active, only its
